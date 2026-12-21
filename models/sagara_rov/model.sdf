@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- PRATINJAU: model statis dengan gripper untuk pengecekan posisi & skala -->
+  <model name="sagara_rov">
+    <static>true</static>
+    <link name="base_link">
+      
+      <!-- Bodi Utama ROV -->
+      <visual name="body">
+        <geometry>
+          <mesh><uri>model://sagara_rov/meshes/rov_visual.stl</uri></mesh>
+        </geometry>
+        <material>
+          <ambient>0.18 0.18 0.20 1</ambient>
+          <diffuse>0.25 0.25 0.28 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>
