@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="muvec27_round1">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <!-- Air seragam (1000 kg/m3) agar tidak terjadi ledakan numerik saat melewati z=0 -->
+    <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
+      <uniform_fluid_density>1000</uniform_fluid_density>
+    </plugin>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <scene>
+      <ambient>0.45 0.55 0.65 1</ambient>
+      <background>0.10 0.30 0.45 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.85 0.90 0.95 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+
+    <include>
+      <uri>model://muvec27_final_arena</uri>
+      <name>muvec27_final_arena</name>
+    </include>
+
+    <!-- Mission 2.3: TargetBall ukuran bola golf (diameter 42 mm, massa 45.9 g) -->
+    <model name="target_ball">
+      <pose>1.75 -18.2 -1.779 0 0 0</pose>
+      <link name="ball_link">
+        <inertial>
+          <mass>0.0459</mass>
+          <inertia>
+            <ixx>0.0000081</ixx><ixy>0</ixy><ixz>0</ixz>
+            <iyy>0.0000081</iyy><iyz>0</iyz>
+            <izz>0.0000081</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><sphere><radius>0.021</radius></sphere></geometry>
+          <surface>
+            <friction>
+              <ode><mu>0.9</mu><mu2>0.9</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>1000000</kp><kd>100</kd></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.021</radius></sphere></geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>0.95 0.95 0.95 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ROV: mulai di (1.0, -0.7, -0.8) menghadap lintasan Final (-y Gazebo / +Y Stonefish) -->
+    <include>
+      <uri>model://bluerov2</uri>
+      <name>bluerov2</name>
+      <pose>1 -0.7 -0.8 0 0 -1.5708</pose>
+    </include>
+
+  </world>
+</sdf>

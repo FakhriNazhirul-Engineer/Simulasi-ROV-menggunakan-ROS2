@@ -7,9 +7,9 @@
 
     <link name="base_link">
       <sensor name="sagara_bottom_cam" type="camera">
-        <pose>0.05 0 -0.08 0 1.5708 0</pose>
+        <pose>-0.08 0 -0.10 0 1.5708 0</pose>
         <always_on>1</always_on>
-        <update_rate>10</update_rate>
+        <update_rate>20</update_rate>
         <visualize>false</visualize>
         <topic>rov/bottom_cam/image_color</topic>
         <camera>
@@ -21,7 +21,7 @@
 
       <inertial>
         <pose>-0.003 0.0 0.011 0 0 0</pose>
-        <mass>10.0</mass>
+        <mass>10.075</mass>
         <inertia>
           <ixx>0.099</ixx>
           <ixy>0</ixy>
@@ -108,22 +108,37 @@
     </plugin>
 
 
+    <!-- Lengan gripper (reach boom) asli CAD, diskalakan seragam 1.5x dengan rahang agar sambungan & gear presisi -->
     <link name="gripper_base_link">
-      <pose>0.22 0 -0.12 0 0 0</pose>
+      <pose>0.05 0 -0.12 0 0 0</pose>
       <inertial>
+        <pose>0.135 0 0 0 0 0</pose>
         <mass>0.08</mass>
-        <inertia><ixx>0.0002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0002</iyy><iyz>0</iyz><izz>0.0002</izz></inertia>
+        <inertia><ixx>0.0002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0003</iyy><iyz>0</iyz><izz>0.0003</izz></inertia>
       </inertial>
-      <visual name="gripper_batang_visual">
-        <!-- Offset ke (0,0,0) dalam mm lalu scale 0.001, diputar -90 deg di Z agar sumbu Y menghadap +X -->
-        <pose>-0.27216 -0.11108 -0.0139 0 0 1.5708</pose>
+      <visual name="gripper_arm_visual">
+        <pose>0 0 0 3.14159 0 0</pose>
         <geometry>
           <mesh>
-            <uri>meshes/Gripper_batang_2.stl</uri>
-            <scale>0.001 0.001 0.001</scale>
+            <uri>meshes/rov_gripper_arm.stl</uri>
+            <scale>1.5 1.5 1.5</scale>
           </mesh>
         </geometry>
-        <material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        <material>
+          <ambient>0.25 0.25 0.28 1</ambient>
+          <diffuse>0.40 0.42 0.45 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+      <!-- Rel paralel agar rahang kiri/kanan selalu terhubung secara visual ke ujung boom -->
+      <visual name="gripper_rail_visual">
+        <pose>0.268 0 0.005 0 0 0</pose>
+        <geometry><box><size>0.038 0.125 0.018</size></box></geometry>
+        <material>
+          <ambient>0.18 0.18 0.20 1</ambient>
+          <diffuse>0.28 0.30 0.33 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
       </visual>
     </link>
 
@@ -135,47 +150,93 @@
         <limit>
           <lower>0.0</lower>
           <upper>0.15</upper>
-          <effort>30.0</effort>
-          <velocity>0.5</velocity>
+          <effort>40.0</effort>
+          <velocity>0.4</velocity>
         </limit>
-        <dynamics><damping>1.0</damping></dynamics>
+        <dynamics><damping>3.0</damping><friction>0.5</friction></dynamics>
       </axis>
     </joint>
 
-    <!-- Placeholder tanpa visual balok agar plugin SERVO9 tetap valid sampai STL capit terpisah siap -->
+    <!-- Rahang kiri & kanan simetris dari CAD asli ROV dengan mekanisme PARALEL (prismatic ±Y, membuka membentuk persegi) -->
     <link name="gripper_left_link">
-      <pose>0.22 0.032 -0.12 0 0 0</pose>
+      <pose>0.3193 0.018 -0.1125 0 0 0</pose>
       <inertial>
-        <mass>0.01</mass>
-        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+        <pose>0.036 0.002 0 0 0 0</pose>
+        <mass>0.084</mass>
+        <inertia><ixx>1e-4</ixx><ixy>0</ixy><ixz>0</ixz><iyy>2e-4</iyy><iyz>0</iyz><izz>2e-4</izz></inertia>
       </inertial>
+      <collision name="gripper_left_collision">
+        <pose>0.036 0.007 0 0 0 0</pose>
+        <geometry><box><size>0.072 0.014 0.032</size></box></geometry>
+        <surface>
+          <friction>
+            <ode><mu>2.0</mu><mu2>2.0</mu2></ode>
+          </friction>
+          <contact>
+            <ode><kp>1000000</kp><kd>100</kd></ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="gripper_left_visual">
+        <pose>0 0 0 3.14159 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes/rov_gripper_jaw_left.stl</uri>
+            <scale>1.5 1.5 1.5</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.9 0.55 0.05 1</ambient><diffuse>0.95 0.6 0.1 1</diffuse></material>
+      </visual>
     </link>
 
-    <joint name="gripper_left_joint" type="revolute">
+    <joint name="gripper_left_joint" type="prismatic">
       <parent>gripper_base_link</parent>
       <child>gripper_left_link</child>
       <axis>
-        <xyz>0 0 1</xyz>
-        <limit><lower>-0.12</lower><upper>0.55</upper><effort>25.0</effort><velocity>2.0</velocity></limit>
-        <dynamics><damping>0.4</damping></dynamics>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.010</lower><upper>0.040</upper><effort>40.0</effort><velocity>0.25</velocity></limit>
+        <dynamics><damping>2.5</damping><friction>0.5</friction></dynamics>
       </axis>
     </joint>
 
     <link name="gripper_right_link">
-      <pose>0.22 -0.032 -0.12 0 0 0</pose>
+      <pose>0.3193 -0.018 -0.1125 0 0 0</pose>
       <inertial>
-        <mass>0.01</mass>
-        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+        <pose>0.036 -0.002 0 0 0 0</pose>
+        <mass>0.084</mass>
+        <inertia><ixx>1e-4</ixx><ixy>0</ixy><ixz>0</ixz><iyy>2e-4</iyy><iyz>0</iyz><izz>2e-4</izz></inertia>
       </inertial>
+      <collision name="gripper_right_collision">
+        <pose>0.036 -0.007 0 0 0 0</pose>
+        <geometry><box><size>0.072 0.014 0.032</size></box></geometry>
+        <surface>
+          <friction>
+            <ode><mu>2.0</mu><mu2>2.0</mu2></ode>
+          </friction>
+          <contact>
+            <ode><kp>1000000</kp><kd>100</kd></ode>
+          </contact>
+        </surface>
+      </collision>
+      <visual name="gripper_right_visual">
+        <pose>0 0 0 3.14159 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>meshes/rov_gripper_jaw_right.stl</uri>
+            <scale>1.5 1.5 1.5</scale>
+          </mesh>
+        </geometry>
+        <material><ambient>0.9 0.55 0.05 1</ambient><diffuse>0.95 0.6 0.1 1</diffuse></material>
+      </visual>
     </link>
 
-    <joint name="gripper_right_joint" type="revolute">
+    <joint name="gripper_right_joint" type="prismatic">
       <parent>gripper_base_link</parent>
       <child>gripper_right_link</child>
       <axis>
-        <xyz>0 0 -1</xyz>
-        <limit><lower>-0.12</lower><upper>0.55</upper><effort>25.0</effort><velocity>2.0</velocity></limit>
-        <dynamics><damping>0.4</damping></dynamics>
+        <xyz>0 -1 0</xyz>
+        <limit><lower>-0.010</lower><upper>0.040</upper><effort>40.0</effort><velocity>0.25</velocity></limit>
+        <dynamics><damping>2.5</damping><friction>0.5</friction></dynamics>
       </axis>
     </joint>
 
@@ -447,8 +508,8 @@
       <inertial>
         <mass>0.02</mass>
         <inertia>
-          <ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz>
+          <ixx>1e-4</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1e-4</iyy><iyz>0</iyz><izz>1e-4</izz>
         </inertia>
       </inertial>
       <visual name="front_cam_visual">
@@ -458,7 +519,7 @@
       <sensor name="sagara_front_cam" type="camera">
         <pose>0 0 0 0 0 0</pose>
         <always_on>1</always_on>
-        <update_rate>10</update_rate>
+        <update_rate>20</update_rate>
         <visualize>false</visualize>
         <topic>rov/front_cam/image_color</topic>
         <camera>
@@ -486,32 +547,32 @@
 
     <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
       <joint_name>front_cam_tilt_joint</joint_name>
-      <p_gain>15.0</p_gain>
-      <i_gain>0.1</i_gain>
-      <d_gain>0.5</d_gain>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.02</d_gain>
     </plugin>
     <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
       <joint_name>gripper_slide_joint</joint_name>
       <topic>/model/bluerov2/joint/gripper_slide_joint/0/cmd_pos</topic>
-      <p_gain>25.0</p_gain>
-      <i_gain>0.1</i_gain>
-      <d_gain>1.0</d_gain>
+      <p_gain>40.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>6.0</d_gain>
     </plugin>
 
     <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
       <joint_name>gripper_left_joint</joint_name>
       <topic>/model/bluerov2/joint/gripper_left_joint/0/cmd_pos</topic>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.1</i_gain>
-      <d_gain>0.05</d_gain>
+      <p_gain>30.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>4.0</d_gain>
     </plugin>
 
     <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
       <joint_name>gripper_right_joint</joint_name>
       <topic>/model/bluerov2/joint/gripper_right_joint/0/cmd_pos</topic>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.1</i_gain>
-      <d_gain>0.05</d_gain>
+      <p_gain>30.0</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>4.0</d_gain>
     </plugin>
 
     <plugin name="ArduPilotPlugin" filename="libArduPilotPlugin.so">
@@ -595,8 +656,8 @@
         <servo_max>1900</servo_max>
         <type>COMMAND</type>
         <cmd_topic>/model/bluerov2/joint/gripper_left_joint/0/cmd_pos</cmd_topic>
-        <offset>-0.18</offset>
-        <multiplier>0.67</multiplier>
+        <offset>-0.20</offset>
+        <multiplier>0.05</multiplier>
       </control>
       <control channel="8">
         <jointName>gripper_right_joint</jointName>
@@ -604,8 +665,8 @@
         <servo_max>1900</servo_max>
         <type>COMMAND</type>
         <cmd_topic>/model/bluerov2/joint/gripper_right_joint/0/cmd_pos</cmd_topic>
-        <offset>-0.18</offset>
-        <multiplier>0.67</multiplier>
+        <offset>-0.20</offset>
+        <multiplier>0.05</multiplier>
       </control>
 
 

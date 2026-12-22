@@ -1,0 +1,136 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="muvec27_final_arena">
+    <static>true</static>
+    <link name="PoolFloor">
+      <pose>2.5 -10 -1.85 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>9.0 26.0 0.1</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>9.0 26.0 0.1</size></box></geometry><material><ambient>0.69 0.84 0.93 1</ambient><diffuse>0.69 0.84 0.93 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="PoolGrid">
+      <pose>0 0 0 0 0 0</pose>
+      <visual name="GridX0"><pose>-2 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX1"><pose>-1 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX2"><pose>0 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX3"><pose>1 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX4"><pose>2 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX5"><pose>3 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX6"><pose>4 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX7"><pose>5 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX8"><pose>6 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridX9"><pose>7 -10 -1.798 0 0 0</pose><geometry><box><size>0.02 26.0 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY0"><pose>2.5 -23 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY1"><pose>2.5 -22 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY2"><pose>2.5 -21 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY3"><pose>2.5 -20 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY4"><pose>2.5 -19 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY5"><pose>2.5 -18 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY6"><pose>2.5 -17 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY7"><pose>2.5 -16 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY8"><pose>2.5 -15 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY9"><pose>2.5 -14 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY10"><pose>2.5 -13 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY11"><pose>2.5 -12 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY12"><pose>2.5 -11 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY13"><pose>2.5 -10 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY14"><pose>2.5 -9 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY15"><pose>2.5 -8 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY16"><pose>2.5 -7 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY17"><pose>2.5 -6 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY18"><pose>2.5 -5 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY19"><pose>2.5 -4 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY20"><pose>2.5 -3 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY21"><pose>2.5 -2 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY22"><pose>2.5 -1 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY23"><pose>2.5 0 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY24"><pose>2.5 1 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY25"><pose>2.5 2 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+      <visual name="GridY26"><pose>2.5 3 -1.798 0 0 0</pose><geometry><box><size>9.0 0.02 0.004</size></box></geometry><material><ambient>0.5 0.7 0.82 1</ambient><diffuse>0.5 0.7 0.82 1</diffuse></material></visual>
+    </link>
+    <link name="WallSouth">
+      <pose>-2 -10 -0.9 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.2 26.0 2.0</size></box></geometry></collision>
+      <visual name="visual"><transparency>0.55</transparency><geometry><box><size>0.2 26.0 2.0</size></box></geometry><material><ambient>0.65 0.82 0.9 1</ambient><diffuse>0.65 0.82 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="WallNorth">
+      <pose>7 -10 -0.9 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.2 26.0 2.0</size></box></geometry></collision>
+      <visual name="visual"><transparency>0.55</transparency><geometry><box><size>0.2 26.0 2.0</size></box></geometry><material><ambient>0.65 0.82 0.9 1</ambient><diffuse>0.65 0.82 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="WallWest">
+      <pose>2.5 3 -0.9 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>9.0 0.2 2.0</size></box></geometry></collision>
+      <visual name="visual"><transparency>0.55</transparency><geometry><box><size>9.0 0.2 2.0</size></box></geometry><material><ambient>0.65 0.82 0.9 1</ambient><diffuse>0.65 0.82 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="WallEast">
+      <pose>2.5 -23 -0.9 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>9.0 0.2 2.0</size></box></geometry></collision>
+      <visual name="visual"><transparency>0.55</transparency><geometry><box><size>9.0 0.2 2.0</size></box></geometry><material><ambient>0.65 0.82 0.9 1</ambient><diffuse>0.65 0.82 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="StartMarker">
+      <pose>1 -0.7 -1.795 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>1.0 1.0 0.01</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>1.0 1.0 0.01</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>model://muvec27_final_arena/materials/textures/start_box.png</albedo_map><metalness>0.0</metalness><roughness>0.8</roughness></metal></pbr></material></visual>
+    </link>
+    <link name="SerialPole">
+      <pose>4 -10 -1.05 0 0 0</pose>
+      <collision name="collision"><geometry><cylinder><radius>0.04</radius><length>1.5</length></cylinder></geometry></collision>
+      <visual name="visual"><geometry><cylinder><radius>0.04</radius><length>1.5</length></cylinder></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="SerialBoard">
+      <pose>4 -9.95 -0.9 0 0 -1.5708</pose>
+      <collision name="collision"><geometry><box><size>0.6 0.03 0.3</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.6 0.03 0.3</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>model://muvec27_final_arena/materials/textures/serial_plate.png</albedo_map><metalness>0.0</metalness><roughness>0.8</roughness></metal></pbr></material></visual>
+    </link>
+    <link name="ObjectsFrame">
+      <pose>3.8 -14 -1 0 0 -1.5708</pose>
+      <collision name="collision"><geometry><box><size>1.1 0.03 0.55</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>1.1 0.03 0.55</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>model://muvec27_final_arena/materials/textures/objects_board.png</albedo_map><metalness>0.0</metalness><roughness>0.8</roughness></metal></pbr></material></visual>
+    </link>
+    <link name="ObjectCircleRed">
+      <pose>3.8 -13.96 -1 0 -1.5708 0</pose>
+      <collision name="collision"><geometry><cylinder><radius>0.1</radius><length>0.04</length></cylinder></geometry></collision>
+      <visual name="visual"><geometry><cylinder><radius>0.1</radius><length>0.04</length></cylinder></geometry><material><ambient>0.9 0.15 0.15 1</ambient><diffuse>0.9 0.15 0.15 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="ObjectGreenBlock">
+      <pose>3.45 -13.96 -1 0.7854 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.04 0.18 0.18</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.04 0.18 0.18</size></box></geometry><material><ambient>0.1 0.8 0.25 1</ambient><diffuse>0.1 0.8 0.25 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="ObjectYellowStar">
+      <pose>4.15 -13.96 -1 0.3927 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.04 0.18 0.18</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.04 0.18 0.18</size></box></geometry><material><ambient>0.95 0.8 0.05 1</ambient><diffuse>0.95 0.8 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="BucketBottom">
+      <pose>1.75 -19 -1.79 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.46 0.46 0.02</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.46 0.46 0.02</size></box></geometry><material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="BucketWallN">
+      <pose>1.97 -19 -1.62 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.02 0.46 0.34</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.02 0.46 0.34</size></box></geometry><material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="BucketWallS">
+      <pose>1.53 -19 -1.62 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.02 0.46 0.34</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.02 0.46 0.34</size></box></geometry><material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="BucketWallE">
+      <pose>1.75 -19.22 -1.62 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.42 0.02 0.34</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.42 0.02 0.34</size></box></geometry><material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="BucketWallW">
+      <pose>1.75 -18.78 -1.62 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.42 0.02 0.34</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.42 0.02 0.34</size></box></geometry><material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+    <link name="QRCodePlate">
+      <pose>0.4 -7.5 -1.792 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.45 0.45 0.015</size></box></geometry></collision>
+      <visual name="visual"><geometry><box><size>0.45 0.45 0.015</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>model://muvec27_final_arena/materials/textures/qr_plate.png</albedo_map><metalness>0.0</metalness><roughness>0.8</roughness></metal></pbr></material></visual>
+    </link>
+  </model>
+</sdf>
