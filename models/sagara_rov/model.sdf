@@ -4,7 +4,6 @@
   <model name="sagara_rov">
     <static>true</static>
     <link name="base_link">
-      
       <!-- Bodi Utama ROV -->
       <visual name="body">
         <geometry>
@@ -15,6 +14,62 @@
           <diffuse>0.25 0.25 0.28 1</diffuse>
           <specular>0.3 0.3 0.3 1</specular>
         </material>
+      </visual>
+
+      <!-- Rangka pengaman keliling: mengikat posisi enam thruster ke hull. -->
+      <visual name="guard_front">
+        <pose>0.005 0 -0.105 0 0 0</pose>
+        <geometry><box><size>0.018 0.355 0.018</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
+      </visual>
+      <visual name="guard_rear">
+        <pose>-0.115 0 -0.105 0 0 0</pose>
+        <geometry><box><size>0.018 0.355 0.018</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
+      </visual>
+      <visual name="guard_left">
+        <pose>-0.005 0.1775 -0.105 0 0 0</pose>
+        <geometry><box><size>0.24 0.018 0.018</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
+      </visual>
+      <visual name="guard_right">
+        <pose>-0.005 -0.1775 -0.105 0 0 0</pose>
+        <geometry><box><size>0.24 0.018 0.018</size></box></geometry>
+        <material><ambient>0.08 0.09 0.10 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
+      </visual>
+
+      <!-- Dudukan pendek dari hull ke rumah motor pada empat sudut. -->
+      <visual name="mount_front_left">
+        <pose>0.080 0.105 -0.080 0 0 -0.68</pose>
+        <geometry><box><size>0.11 0.022 0.022</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material>
+      </visual>
+      <visual name="mount_front_right">
+        <pose>0.080 -0.105 -0.080 0 0 0.68</pose>
+        <geometry><box><size>0.11 0.022 0.022</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material>
+      </visual>
+      <visual name="mount_rear_left">
+        <pose>-0.080 0.105 -0.080 0 0 0.68</pose>
+        <geometry><box><size>0.11 0.022 0.022</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material>
+      </visual>
+      <visual name="mount_rear_right">
+        <pose>-0.080 -0.105 -0.080 0 0 -0.68</pose>
+        <geometry><box><size>0.11 0.022 0.022</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material>
+      </visual>
+
+      <!-- Dua balok melintang mengikat thruster vertikal ke rangka samping. -->
+      <visual name="vertical_thruster_mount_left">
+        <pose>0 0.134 -0.055 0 0 0</pose>
+        <geometry><box><size>0.14 0.024 0.022</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material>
+      </visual>
+      <visual name="vertical_thruster_mount_right">
+        <pose>0 -0.134 -0.055 0 0 0</pose>
+        <geometry><box><size>0.14 0.024 0.022</size></box></geometry>
+        <material><ambient>0.12 0.13 0.15 1</ambient><diffuse>0.16 0.18 0.20 1</diffuse></material>
       </visual>
 
     </link>

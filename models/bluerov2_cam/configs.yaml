@@ -1,13 +1,14 @@
-model_name: "bluerov2"
-mass: 10.0
+model_name: "bluerov2" # Gazebo/ArduPilot entity name; visual geometry is Sagara CAD
+mass: 7.0 # estimated complete assembled ROV mass; verify after fabrication
 fluid_density: 998.0
 control_method: 0
+# Overall CAD extents from models/sagara_rov/README_ROV.md (metres).
 bounding_box:
-  x: 0.457
-  y: 0.338
-  z: 0.25
+  x: 0.431
+  y: 0.411
+  z: 0.225
 center_of_mass:
-  x: 0.0
+  x: -0.003
   y: 0.0
   z: 0.011
 center_of_volume:
@@ -16,21 +17,21 @@ center_of_volume:
   z: 0.06
 buoyancy_adjustment: 0.05
 thrusters:
-  - x: 0.14 # Thruster 1
-    y: -0.092
-    z: 0.0
-  - x: 0.14 # Thruster 2
-    y: 0.092
-    z: 0.0
-  - x: -0.15 # Thruster 3
-    y: -0.092
-    z: 0.0
-  - x: -0.15 # Thruster 4
-    y: 0.092
-    z: 0.0
-  - x: 0.0 # Thruster 5
-    y: -0.109
-    z: 0.077
-  - x: 0.0 # Thruster 6
-    y: 0.109
-    z: 0.077
+  - x: 0.1189 # FR, from Sagara CAD
+    y: -0.1499
+    z: -0.015
+  - x: 0.1194 # FL, from Sagara CAD
+    y: 0.1496
+    z: -0.015
+  - x: -0.124 # RR, from Sagara CAD
+    y: -0.1448
+    z: -0.0125
+  - x: -0.1193 # RL, from Sagara CAD
+    y: 0.1497
+    z: -0.015
+  - x: 0.0 # V_R, from Sagara CAD
+    y: -0.1335
+    z: -0.0036
+  - x: 0.0 # V_L, from Sagara CAD
+    y: 0.1338
+    z: -0.0036
